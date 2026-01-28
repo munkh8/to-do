@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./App.css";
 
 const App = () => {
@@ -53,7 +53,7 @@ const App = () => {
     setTasks((prev) => {
       const deleteTask = prev.filter((task) => task.id !== id);
       localStorage.setItem("tasks", JSON.stringify(deleteTask));
-      if (deleteTask.length == 0) {
+      if (deleteTask.length === 0) {
         localStorage.removeItem("tasks");
       }
       return deleteTask;
